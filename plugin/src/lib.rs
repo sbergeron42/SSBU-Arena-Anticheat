@@ -1,6 +1,7 @@
 //! Observational draft: copies vanilla UI/received fields; never changes game rules or packets.
 #![feature(proc_macro_hygiene)]
 mod model;
+mod search;
 mod view;
 mod layout;
 mod card;
@@ -191,6 +192,11 @@ pub fn main(){
         if unsafe{rd::<[u8;16]>(base()+off)}!=*pin {log!("Hook preimage mismatch at {off:x}; no hooks installed");flush_log();return;}
     }
     skyline::install_hooks!(room_enter,arena_menu,pool_open,stage_received,card::archive_loaded,card::lobby_update);
+    // Existing lobby features stay available if another mod owns the search UI.
+    if pins::SEARCH.iter().all(|(off,pin)|unsafe{rd::<[u8;16]>(base()+off)}==*pin) {
+        skyline::install_hooks!(search::display::rule,search::display::rule_alt);
+        log!("Team Attack search labels installed");
+    } else {log!("Search UI differs; Team Attack labels disabled");}
     ENABLED.store(true,Ordering::Relaxed);
     log!("Hooks installed");
     let _=std::thread::Builder::new().name("arena-anticheat".into()).stack_size(0x40000).spawn(worker);

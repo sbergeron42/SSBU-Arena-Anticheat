@@ -1,8 +1,18 @@
 # SSBU Arena Anticheat
 
-See the random-stage pool and each player's last received stage pick in the Battle Arena lobby in **Super Smash Bros. Ultimate 13.0.5**.
+Check **Team Attack** before joining an arena in **Super Smash Bros. Ultimate 13.0.5**. In the lobby, see the random-stage pool and each player's last received stage pick.
 
-[Download v0.2.1 for Skyline](https://github.com/sbergeron42/SSBU-Arena-Anticheat/releases/download/v0.2.1/SSBU-Arena-Anticheat-v0.2.1.zip) · [Release notes and checksums](https://github.com/sbergeron42/SSBU-Arena-Anticheat/releases/tag/v0.2.1)
+[Download v0.3.0 for Skyline](https://github.com/sbergeron42/SSBU-Arena-Anticheat/releases/download/v0.3.0/SSBU-Arena-Anticheat-v0.3.0.zip) · [Release notes and checksums](https://github.com/sbergeron42/SSBU-Arena-Anticheat/releases/tag/v0.3.0)
+
+## Check Team Attack before joining
+
+In **Battle Arenas → Join Arena → Public Arenas**, look below the arena type. Team Battle rows now show **Team Attack ON** or **Team Attack OFF**. Press **X** to refresh the list if a host recreates their arena.
+
+| Team Attack ON | Team Attack OFF |
+| --- | --- |
+| ![Search result with Team Attack ON](screenshots/team-attack-on.png) | ![Search result with Team Attack OFF](screenshots/team-attack-off.png) |
+
+Both screenshots show v0.3.0 running on a Switch. The new labels are in English. Opening a result still shows the usual **Team Battle** details. Other formats and unrecognized values keep their original captions. A plain Team Battle label does not tell you whether Team Attack is off.
 
 ## Read the stage card
 
@@ -18,7 +28,7 @@ When a player occupies a spot from 5 through 8, the card moves to the upper left
 
 ![Large-room layout with a Random pick bubble above a player](screenshots/hover.png)
 
-Both screenshots are from **v0.2.0** on hardware. In v0.2.1 the lower-right card starts 10 pixels farther down at 1080p and has 3 pixels less bottom padding. The upper-left card stays in place.
+The two lobby screenshots are from **v0.2.0** on hardware. In v0.2.1 the lower-right card starts 10 pixels farther down at 1080p and has 3 pixels less bottom padding. The upper-left card stays in place.
 
 | Indicator | Meaning |
 | --- | --- |
@@ -36,13 +46,15 @@ The built-in list is Battlefield, Small Battlefield, Final Destination, Pokémon
 1. Start with a Switch running Atmosphère and Skyline for Ultimate 13.0.5. Close the game.
 2. Download the release ZIP above and extract it to the SD card root. Merge the `atmosphere` folder with the existing one. Back up any older copy of this plugin before replacing it.
 3. Confirm that there is one copy of `libssbu_arena_anticheat.nro` in `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/`.
-4. Launch Ultimate and enter a Battle Arena. The card appears in the lobby. This version requires no ImGui add-on.
+4. Launch Ultimate and search for Team Battle arenas. The stage card appears once you enter a lobby. This version requires no ImGui add-on.
 
 To uninstall, close the game and remove only that NRO. The plugin writes local diagnostics to `sd:/ultimate/arena-anticheat/`. The log and status files may include player names and stage choices. Review them before sharing. Unsupported versions or incompatible game code cause the plugin to skip installation of its hooks.
 
 ## Testing and limits
 
-The previous card was tested with two consoles in both host and guest roles, including full matches, returning to the lobby, and a setup with other plugins. The v0.2.1 spacing change was checked with host tests, including original and Doubles Training–modified lobby archives. It has not yet been recaptured on a Switch. Real three-to-eight-player rooms and long sessions still need testing. There is no Team Attack indicator in arena search in this release.
+Two Switches took turns hosting password-protected public arenas and searching for them. Each guest saw the correct ON and OFF labels before joining, including after refreshing the list. A separate 1-on-1 search kept its original captions. All 25 host tests passed.
+
+The two-player lobby spacing was checked on hardware in v0.2.1. Real three-to-eight-player lobbies and extended sessions still need testing. The search indicator reads the settings advertised by the host. It does not enforce them.
 
 ## Build from source
 
