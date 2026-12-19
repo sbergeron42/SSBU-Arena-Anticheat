@@ -1,0 +1,7 @@
+/plugin/target/
+/plugin/host_tests*
+*.nro
+*.arc
+*.pdb
+*.log
+.lab/

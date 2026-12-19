@@ -1,0 +1,65 @@
+# SSBU Arena Anticheat
+
+See the random-stage pool and each player's last received stage pick in the Battle Arena lobby in **Super Smash Bros. Ultimate 13.0.5**.
+
+[Download v0.2.1 for Skyline](https://github.com/sbergeron42/SSBU-Arena-Anticheat/releases/download/v0.2.1/SSBU-Arena-Anticheat-v0.2.1.zip) · [Release notes and checksums](https://github.com/sbergeron42/SSBU-Arena-Anticheat/releases/tag/v0.2.1)
+
+## Read the stage card
+
+**Lobby view · Two players, after a match**
+
+The pool has seven of the eight expected stages. Hollow Bastion is faded and the card names it. Both players chose Green Greens.
+
+![Arena lobby with the stage pool and two Green Greens picks at bottom right](screenshots/lobby.png)
+
+**Large-room view · Hovering over a player**
+
+When a player occupies a spot from 5 through 8, the card moves to the upper left. Point at a player to see their pick. This two-console test forced the large-room layout.
+
+![Large-room layout with a Random pick bubble above a player](screenshots/hover.png)
+
+Both screenshots are from **v0.2.0** on hardware. In v0.2.1 the lower-right card starts 10 pixels farther down at 1080p and has 3 pixels less bottom padding. The upper-left card stays in place.
+
+| Indicator | Meaning |
+| --- | --- |
+| Green | The random-stage pool matches all eight stages exactly. |
+| Amber | At least one of the eight stages is missing. |
+| Red | Extra stages are enabled. |
+| Checking stages… | The plugin is waiting for a fresh reading. |
+| Faded pick | The player is outside the ring. Their last selection may be out of date. |
+| No pick yet | A selection has not arrived. This is different from choosing Random. |
+
+The built-in list is Battlefield, Small Battlefield, Final Destination, Pokémon Stadium 2, Smashville, Town & City, Kalos Pokémon League and Hollow Bastion. **Legal** refers only to that list. The card does not verify tournament rules, detect every kind of cheating, or determine intent. In Choice arenas, a remote pick may only appear once both sides ready up. The card does not enforce settings, change picks or send extra network messages.
+
+## Install or update
+
+1. Start with a Switch running Atmosphère and Skyline for Ultimate 13.0.5. Close the game.
+2. Download the release ZIP above and extract it to the SD card root. Merge the `atmosphere` folder with the existing one. Back up any older copy of this plugin before replacing it.
+3. Confirm that there is one copy of `libssbu_arena_anticheat.nro` in `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/`.
+4. Launch Ultimate and enter a Battle Arena. The card appears in the lobby. This version requires no ImGui add-on.
+
+To uninstall, close the game and remove only that NRO. The plugin writes local diagnostics to `sd:/ultimate/arena-anticheat/`. The log and status files may include player names and stage choices. Review them before sharing. Unsupported versions or incompatible game code cause the plugin to skip installation of its hooks.
+
+## Testing and limits
+
+The previous card was tested with two consoles in both host and guest roles, including full matches, returning to the lobby, and a setup with other plugins. The v0.2.1 spacing change was checked with host tests, including original and Doubles Training–modified lobby archives. It has not yet been recaptured on a Switch. Real three-to-eight-player rooms and long sessions still need testing. There is no Team Attack indicator in arena search in this release.
+
+## Build from source
+
+With Rust and cargo-skyline installed, run these commands from the repository root.
+
+```sh
+cd plugin
+cargo skyline build --release -- --locked
+```
+
+The NRO appears under `target/aarch64-skyline-switch/release/`. Leave the `lab` feature off for play. The stage and version tables are checked in. No game archives are distributed.
+
+For the host tests, run the following from `plugin/`.
+
+```sh
+rustc +stable --edition=2021 --test src/host_tests.rs -o host_tests
+./host_tests --skip layout::tests::the_real_archive --skip layout::tests::after_the_doubles_mod
+```
+
+To include both archive tests, set `ASC_ONLINE_BUDDY` to your local original lobby layout archive and `ASC_AFTER_DTM` to its Doubles Training–modified counterpart, then run `./host_tests` without filters.
