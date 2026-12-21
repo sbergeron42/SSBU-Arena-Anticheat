@@ -1,5 +1,7 @@
 # SSBU Arena Anticheat
 
+[![Mod downloads](https://img.shields.io/endpoint?style=for-the-badge&url=https%3A%2F%2Fraw.githubusercontent.com%2Fsbergeron42%2FSSBU-Arena-Anticheat%2Fdownload-badge%2Fdownloads.json)](https://github.com/sbergeron42/SSBU-Arena-Anticheat/releases)
+
 Check **Team Attack** before joining an arena in **Super Smash Bros. Ultimate 13.0.5**. In the lobby, see the random-stage pool and each player's last received stage pick.
 
 [Download v0.3.0 for Skyline](https://github.com/sbergeron42/SSBU-Arena-Anticheat/releases/download/v0.3.0/SSBU-Arena-Anticheat-v0.3.0.zip) · [Release notes and checksums](https://github.com/sbergeron42/SSBU-Arena-Anticheat/releases/tag/v0.3.0)
